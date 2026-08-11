@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "Meeting Display";
+  src: local("Iowan Old Style"), local("Palatino Linotype"), local("Book Antiqua"), local("Palatino");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Meeting Sans";
+  src: local("Avenir Next"), local("Segoe UI"), local("Helvetica Neue"), local("Helvetica");
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #0b1828;
+  --bg-mid: #16324a;
+  --accent: #2a9d8f;
+  --accent-warm: #e76f51;
+  --text: #f4f7fb;
+  --muted: #a8b7c7;
+  --font-display: "Meeting Display", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Meeting Sans", "Avenir Next", "Segoe UI", Helvetica, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(42, 157, 143, 0.28), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(231, 111, 81, 0.18), transparent 50%),
+    linear-gradient(160deg, var(--bg-deep), var(--bg-mid) 55%, #0f2438);
+  background-attachment: fixed;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 700ms ease-out both;
+}
+
+.animate-drift {
+  animation: drift 7s ease-in-out infinite;
+}
